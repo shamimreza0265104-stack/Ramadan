@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>রমজান মোবারক ২০২৬</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Hind Siliguri', sans-serif;
+            background: linear-gradient(135deg, #052e05, #000000);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid #ffd700;
+            border-radius: 15px;
+            padding: 20px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+        }
+        h1 { color: #ffd700; margin: 0; text-shadow: 2px 2px 4px #000; }
+        p { font-size: 16px; margin: 10px 0; }
+        .date-text { color: #00ff7f; font-weight: bold; font-size: 14px; margin-bottom: 15px; display: block; }
+        input {
+            width: 90%; padding: 12px; margin: 8px 0; border-radius: 8px; border: none; outline: none; font-size: 16px;
+        }
+        .btn {
+            background: linear-gradient(45deg, #ffd700, #ff8c00);
+            color: #000; border: none; padding: 12px 30px; font-size: 18px; font-weight: bold; border-radius: 50px;
+            cursor: pointer; width: 100%; margin-top: 15px; transition: 0.3s;
+        }
+        .whatsapp-btn { background: #25D366; color: white; margin-top: 15px; }
+        .hidden { display: none; }
+        .wish-card {
+            background: rgba(0,0,0,0.5); padding: 15px; border-radius: 10px; border: 1px dashed #ffd700; margin: 20px 0;
+        }
+        .highlight { color: #ffd700; font-weight: bold; font-size: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- প্রথম পেজ: নাম লেখার ফর্ম -->
+        <div id="formPage">
+            <h1>🌙 মাহে রমজান ২০২৬</h1>
+            <span class="date-text">ইনশাআল্লাহ, ১৮ ফেব্রুয়ারি থেকে শুরু</span>
+            
+            <p>আপনার নাম এবং বন্ধুর নাম লিখে শুভেচ্ছা কার্ড তৈরি করুন।</p>
+            
+            <input type="text" id="myName" placeholder="আপনার নাম লিখুন">
+            <input type="text" id="friendName" placeholder="বন্ধুর নাম লিখুন">
+            
+            <button class="btn" onclick="createCard()">কার্ড তৈরি করুন ✨</button>
+        </div>
+
+        <!-- দ্বিতীয় পেজ: কার্ড এবং শেয়ার অপশন -->
+        <div id="resultPage" class="hidden">
+            <h1>🌙 রমজান মোবারক 🕌</h1>
+            
+            <div class="wish-card">
+                <p>প্রিয় <span id="showFriend" class="highlight"></span>,</p>
+                <p>সামনে ১৮ ফেব্রুয়ারি পবিত্র মাহে রমজান।<br>আল্লাহ যেন তোমাকে ৩০টি রোজা রাখার তৌফিক দান করেন।</p>
+                <p>— শুভেচ্ছান্তে: <span id="showMe" class="highlight"></span></p>
+            </div>
+
+            <button class="btn whatsapp-btn" onclick="shareToWhatsApp()">WhatsApp-এ শেয়ার করুন 📲</button>
+            <br>
+            <button class="btn" style="background: #fff; color: #000; margin-top: 10px;" onclick="location.href=window.location.pathname">নতুন করে তৈরি করুন 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // ⚠️ আপনার Monetag এর লিংক নিচে বসান ⚠️
+        // ==========================================
+        const monetizationLink = "YOUR_MONETAG_DIRECT_LINK_HERE"; 
+
+        // URL থেকে নাম বের করার লজিক
+        const params = new URLSearchParams(window.location.search);
+        const fromName = params.get('f');
+        const toName = params.get('t');
+
+        if(fromName && toName) {
+            document.getElementById('formPage').classList.add('hidden');
+            document.getElementById('resultPage').classList.remove('hidden');
+            document.getElementById('showMe').innerText = fromName;
+            document.getElementById('showFriend').innerText = toName;
+        }
+
+        function createCard() {
+            const my = document.getElementById('myName').value;
+            const friend = document.getElementById('friendName').value;
+
+            if(!my || !friend) { alert("দয়া করে দুটি নামই লিখুন!"); return; }
+
+            // ১. কার্ড দেখানোর আগে অ্যাড ওপেন হবে
+            if(monetizationLink !== "YOUR_MONETAG_DIRECT_LINK_HERE") {
+                window.open(monetizationLink, '_blank');
+            }
+
+            document.getElementById('formPage').classList.add('hidden');
+            document.getElementById('resultPage').classList.remove('hidden');
+            document.getElementById('showMe').innerText = my;
+            document.getElementById('showFriend').innerText = friend;
+        }
+
+        function shareToWhatsApp() {
+            const my = document.getElementById('showMe').innerText;
+            const friend = document.getElementById('showFriend').innerText;
+
+            // এই লিংকটা অটোমেটিক জেনারেট হবে যখন আপনি সাইট হোস্টিং করবেন
+            const websiteUrl = window.location.origin + window.location.pathname;
+            const finalLink = `${websiteUrl}?f=${encodeURIComponent(my)}&t=${encodeURIComponent(friend)}`;
+            
+            const text = `আসসালামু আলাইকুম ${friend}, 🌙\n২০২৬ সালের রমজান উপলক্ষে তোমার জন্য আমার স্পেশাল মেসেজ!\nনিচের লিংকে ক্লিক করে দেখো:\n👇👇\n${finalLink}`;
+
+            // ২. শেয়ার করার সময় আবার অ্যাড ওপেন হবে
+            if(monetizationLink !== "YOUR_MONETAG_DIRECT_LINK_HERE") {
+                window.open(monetizationLink, '_blank');
+            }
+
+            // ৩. হোয়াটসঅ্যাপে নিয়ে যাবে
+            setTimeout(() => {
+                window.location.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+            }, 1000);
+        }
+    </script>
+
+</body>
+</html>
